@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: scaletestapp-monitor
+  namespace: default
+  labels:
+    # Для kube-prometheus-stack часто используется:
+    release: prometheus
+    app.kubernetes.io/part-of: kube-prometheus
+spec:
+  selector:
+    matchLabels:
+      app: scaletestapp
+  endpoints:
+  - port: http
+    interval: 15s
+    path: /metrics
+    # Дополнительные параметры, если нужно
+    scrapeTimeout: 10s
